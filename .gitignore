@@ -1,0 +1,27 @@
+# data and large files: never commit these
+*.npy
+*.npz
+*.mat
+*.hea
+*.dat
+*.csv
+*.pt
+*.pth
+*.ckpt
+*.zip
+*.tar
+*.tar.gz
+data/
+outputs/
+working/
+# credentials: never commit these
+kaggle.json
+.kaggle/
+.env
+*.key
+*secret*
+# Python and notebook clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
