@@ -1,4 +1,7 @@
-"""xresnet1d101 for 12-lead ECG classification.
+"""AJ-ResNet: the xresnet1d101 used as the multi-label classifier of TRIAD-AF.
+
+With stage widths 64-128-256-512 and a six-label output (five PTB-XL superclasses and AFIB),
+this is the classifier called AJ-ResNet in the paper.
 
 One-dimensional adaptation of the XResNet ("bag of tricks") variant of ResNet, following the
 architecture used as the reference model in the PTB-XL benchmark of Strodthoff et al.,
