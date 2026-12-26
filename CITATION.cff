@@ -4,10 +4,16 @@ title: "TRIAD-AF: multi-label atrial fibrillation detection on PTB-XL beyond the
 authors:
   - family-names: Jamal
     given-names: Ahmed
-    affiliation: "Department of Computer Science, Bahria University, Islamabad, Pakistan"
+    affiliation: "Department of Computer Science, Bahria School of Engineering and Applied Sciences (BSEAS), Bahria University, Islamabad, Pakistan"
   - family-names: Usman
     given-names: Syed Muhammad
-    affiliation: "Department of Computer Science, Bahria University, Islamabad, Pakistan"
+    affiliation: "Department of Computer Science, Bahria School of Engineering and Applied Sciences (BSEAS), Bahria University, Islamabad, Pakistan"
+  - family-names: Zubair
+    given-names: Muhammad
+    affiliation: "Department of Computer Science, Bahria School of Engineering and Applied Sciences (BSEAS), Bahria University, Islamabad, Pakistan"
+  - family-names: Khalid
+    given-names: Shehzad
+    affiliation: "Department of Computer Engineering, Bahria School of Engineering and Applied Sciences (BSEAS), Bahria University, Islamabad, Pakistan"
 license: MIT
-version: "1.0.0"
-date-released: "2026-11-30"
+version: "1.1.0"
+date-released: "2026-12-26"

@@ -1,10 +1,10 @@
 # TRIAD-AF
 
-Code for the paper **"TRIAD-AF: multi-label atrial fibrillation detection on PTB-XL beyond the internal test set"** by Ahmed Jamal and Syed Muhammad Usman, Department of Computer Science, Bahria University, Islamabad, Pakistan.
+Code for the paper **"TRIAD-AF: multi-label atrial fibrillation detection on PTB-XL beyond the internal test set"** by Ahmed Jamal, Syed Muhammad Usman, Muhammad Zubair and Shehzad Khalid, Bahria School of Engineering and Applied Sciences (BSEAS), Bahria University, Islamabad, Pakistan.
 
 TRIAD-AF has three parts:
 
-1. a **multi-label classifier** (wide xresnet1d101) that scores atrial fibrillation (AF) as a sixth label beside the five diagnostic superclasses of PTB-XL;
+1. **AJ-ResNet** (Atrial fibrillation Joint multi-label Residual Network), a multi-label classifier adapted from the xresnet1d101 of the PTB-XL benchmark, that scores atrial fibrillation (AF) as a sixth label beside the five diagnostic superclasses of PTB-XL;
 2. **AtriaDiff**, a conditional diffusion model that generates twelve-lead ECGs from a six-label vector and is used to add synthetic AF to the training set;
 3. an **attribution analysis** with Integrated Gradients and Layer-wise Relevance Propagation, read against the signal's own amplitude.
 
@@ -15,12 +15,12 @@ The frozen classifiers are tested without retuning on 55,408 recordings from Cha
 ```
 notebooks/        the analysis, one notebook per experiment, in the order they were run
 src/              the model and helper modules (each notebook also writes its own copy)
-  xresnet1d.py      wide xresnet1d101 classifier (stage widths 64-128-256-512)
+  xresnet1d.py      AJ-ResNet, the wide xresnet1d101 classifier (stage widths 64-128-256-512)
   ecgdiff.py        AtriaDiff: 1-D U-Net, FiLM conditioning, cosine schedule, DDIM sampler
   ecgqc.py          beat detection, distribution distances, memorization audit
   m1_models.py      L5G-Net, BLF-Net and benchmark-width xresnet1d101 (architecture comparison)
   delong.py         fast DeLong test for correlated ROC curves
-paper_figures/    scripts that draw Figures 1 to 7 of the paper
+paper_figures/    scripts that draw the figures of the paper (see below)
 requirements.txt  Python packages
 ```
 
@@ -38,7 +38,7 @@ The notebooks were run on Kaggle (one or two NVIDIA T4 GPUs) and read data from 
 | Notebook | What it does | Paper section |
 |---|---|---|
 | 01 | builds the six-label dataset from PTB-XL, exclusions, splits | 3.2 |
-| 02 | classifier and the five-superclass reproduction check | 3.4, S1 |
+| 02 | AJ-ResNet and the five-superclass reproduction check | 3.4, S1 |
 | 03 | augmentation ablation, builds the MLSMOTE arm (C2) | 3.6 |
 | 05 | trains AtriaDiff and samples from it | 3.5 |
 | 08 | generator diagnostic and sampler correction | 3.5, S3 |
@@ -59,9 +59,23 @@ The notebooks were run on Kaggle (one or two NVIDIA T4 GPUs) and read data from 
 | 26 | Integrated Gradients and LRP | 4.5 |
 | 27 | amplitude control and flutter rhythm analysis | 4.5, 4.6 |
 | 28 | heart rate, true-positive restriction, divisor floor | 4.6, S4 |
-| 29 | confusion matrices and figures | 4.1, 4.4 |
+| 29 | confusion matrices, Figures 9 and 11 | 4.1, 4.4 |
 
-Notebooks that need results from an earlier notebook say so in their first cell. References in the notebook text to numbered documents point to the authors' internal lab notes, which are not part of this repository.
+Notebooks that need results from an earlier notebook say so in their first cell. References in the notebook text to numbered lab notes point to the authors' internal records, which are not part of this repository.
+
+## Figures
+
+| Figure | Script |
+|---|---|
+| 1, 4 | `paper_figures/make_schematics.py` |
+| 2 | `paper_figures/make_methodology_figure.py` |
+| 3, 7 | `paper_figures/waveform_figures_kaggle.py` (run on Kaggle) |
+| 5 | `paper_figures/make_memorization_figure.py` |
+| 6, 8, 10, 12, 14 | `paper_figures/make_data_figures.py` |
+| 9, 11 | `notebooks/29_confusion_matrices_and_figures.ipynb` |
+| 13, 15 | `paper_figures/export_attribution_flutter_kaggle.py` (run on Kaggle), then `paper_figures/make_attribution_flutter_figures.py` |
+
+The local scripts take the output folder as their argument, for example `python paper_figures/make_schematics.py figures/`.
 
 ## Reproducibility
 
@@ -71,7 +85,7 @@ Notebooks that need results from an earlier notebook say so in their first cell.
 
 ## Trained models
 
-The trained classifier and generator weights, the synthetic recordings and the per-record predictions are available from the corresponding author on reasonable request (h.ahmedjamal93@gmail.com).
+The trained classifier and generator weights, the synthetic recordings and the per-record predictions are available from the authors on reasonable request (h.ahmedjamal93@gmail.com).
 
 ## Citation
 
