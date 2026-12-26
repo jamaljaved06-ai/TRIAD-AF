@@ -1,5 +1,5 @@
-"""Data figures 3 to 7 of the paper. Every number is copied from the printed outputs of the
-notebooks in ../notebooks (11, 14, 18, 20, 25, 26, 27, 28 and 29). Nothing is recomputed here.
+"""Figures 6, 8, 10, 12 and 14 of the paper. Every number is taken from the printed outputs of
+the notebooks in ../notebooks (11, 14, 18, 20, 25, 26, 27, 28 and 29); nothing is recomputed here.
 Usage: python make_data_figures.py <output_folder>"""
 import sys
 import matplotlib
@@ -33,7 +33,7 @@ def save(fig, stem):
     print("wrote", stem)
 
 
-# ------------------------------------------------------------- Figure 3: inside PTB-XL
+# ------------------------------------------------------------- Figure 6: inside PTB-XL
 def fig3():
     fig = plt.figure(figsize=(7.2, 3.3))
     gs = fig.add_gridspec(2, 5, width_ratios=[1, 1, 0.25, 1.6, 0.05], hspace=0.65, wspace=0.35)
@@ -78,10 +78,10 @@ def fig3():
         matplotlib.patches.Patch(color=STEEL, label="F1"),
         matplotlib.patches.Patch(color=LINE, label="specificity")])
     letter(ax, "b")
-    save(fig, "fig3_internal")
+    save(fig, "Figure_6")
 
 
-# ------------------------------------------------------------- Figure 4: forest plot
+# ------------------------------------------------------------- Figure 10: forest plot
 def fig4():
     rows = [  # cohort, comparison, dAUPRC, lo, hi, dAUROC, lo, hi
         ("Chapman-Shaoxing", "C2 MLSMOTE", -0.05018, -0.06715, -0.03295, -0.00750, -0.00932, -0.00560),
@@ -116,10 +116,10 @@ def fig4():
         a.tick_params(axis="y", length=0)
     letter(axes[0], "a"); letter(axes[1], "b")
     fig.subplots_adjust(left=0.2, wspace=0.16)
-    save(fig, "fig4_forest")
+    save(fig, "Figure_10")
 
 
-# ------------------------------------------------------------- Figure 5: regimes
+# ------------------------------------------------------------- Figure 8: regimes
 def fig5():
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9), gridspec_kw={"width_ratios": [1, 1.35]})
     ax = axes[0]
@@ -157,10 +157,10 @@ def fig5():
     ax.legend(fontsize=6.4, ncol=2, loc="upper center", bbox_to_anchor=(0.5, 1.0))
     letter(ax, "b")
     fig.tight_layout()
-    save(fig, "fig5_regimes")
+    save(fig, "Figure_8")
 
 
-# ------------------------------------------------------------- Figure 6: attribution
+# ------------------------------------------------------------- Figure 12: attribution
 def fig6():
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw={"width_ratios": [1, 1.25]})
     ax = axes[0]
@@ -193,10 +193,10 @@ def fig6():
     ax.legend(fontsize=7, loc="upper right")
     letter(ax, "b")
     fig.tight_layout()
-    save(fig, "fig6_attribution")
+    save(fig, "Figure_12")
 
 
-# ------------------------------------------------------------- Figure 7: failure modes
+# ------------------------------------------------------------- Figure 14: failure modes
 def fig7():
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9), gridspec_kw={"width_ratios": [1, 1.3]})
     ax = axes[0]
@@ -228,7 +228,7 @@ def fig7():
     ax.set_title("recordings coded neither AF nor flutter", loc="left", fontsize=8.3)
     letter(ax, "b")
     fig.tight_layout()
-    save(fig, "fig7_failures")
+    save(fig, "Figure_14")
 
 
 fig3(); fig4(); fig5(); fig6(); fig7()

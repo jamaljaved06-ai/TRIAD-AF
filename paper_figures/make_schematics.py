@@ -1,12 +1,5 @@
-"""Schematics of the paper (Figures 1 and 2). Usage: python make_schematics.py <output_folder>
-
-Changes for the paper, each a factual correction:
-  * sampler steps: the arm C3 augmentation set used 200 DDIM steps and the 50-step corpus
-    served the transfer, memorization and low-data experiments, so no single step count
-    is printed for the augmentation path;
-  * output band: only the frozen classifiers were tested externally, not every component;
-  * the long in-figure subtitle is dropped, because the journal caption carries it.
-"""
+"""Figure 1 (TRIAD-AF framework) and Figure 4 (AtriaDiff) of the paper.
+Usage: python make_schematics.py <output_folder>"""
 import sys
 import matplotlib
 matplotlib.use("Agg")
@@ -154,7 +147,7 @@ def triad():
         ax.text(cx + cw / 2, 95.0, l, ha="center", va="center", color=PAPER if af else NAVY,
                 fontsize=4.7, fontweight="bold" if af else "normal", zorder=4)
 
-    row(68, 88, "I", "Multi-label classification")
+    row(68, 88, "I", "AJ-ResNet  ·  multi-label classification")
     CY = 76.5
     for k in range(4):
         mini(ax, 7.5, 71.4 + k * 2.6, 13, 2.3, "af", seed=5 + k, lw=0.45, n=300)
@@ -170,7 +163,7 @@ def triad():
         ax.add_patch(Rectangle((bx, CY - hh / 2), 4.4, hh, facecolor=cc, edgecolor=cc, zorder=3))
         ax.text(bx + 2.2, CY, lab, ha="center", va="center", color=PAPER, fontsize=5.2,
                 fontweight="bold", rotation=90, zorder=4)
-    put(31.0, 69.6, "xresnet1d101   ·   four residual stages   ·   33.1 M parameters", 5.9, SLATE,
+    put(31.0, 69.6, "adapted from xresnet1d101   ·   four residual stages   ·   33.1 M parameters", 5.9, SLATE,
         ha="left", span=(25, 62), name="I net")
     arrow(ax, 56.8, CY, 60.5, CY, lw=1.0)
     put(58.6, 79.0, "global pool", 5.6, SLATE, style="italic", span=(53, 64), name="I pool")
@@ -293,7 +286,7 @@ def triad():
     put(50, 3.6, "Chapman-Shaoxing 10,246   ·   Ningbo 34,904   ·   Georgia 10,258   ·   "
                  "55,408 recordings in total", 7.0, MIST, span=(BL + 1, BR - 1), name="out sub")
     fitcheck(fig, ax, reg, "triad")
-    save(fig, "fig1_triad")
+    save(fig, "Figure_1")
 
 
 def atriadiff():
@@ -416,7 +409,7 @@ def atriadiff():
                    "Values are clamped at the 99.9th percentile of the real distribution.", 6.2, SLATE,
         span=(BL + 2, BR - 2), name="c note")
     fitcheck(fig, ax, reg, "atriadiff")
-    save(fig, "fig2_atriadiff")
+    save(fig, "Figure_4")
 
 
 triad()
